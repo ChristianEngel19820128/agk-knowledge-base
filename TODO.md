@@ -1,6 +1,6 @@
 # AGK Knowledge Base – TODO and evidence backlog
 
-**Updated:** 18 November 2026  
+**Updated:** 26 November 2026  
 **Repository:** `ChristianEngel19820128/agk-knowledge-base`  
 **Branch:** `main`  
 **Purpose:** A durable inventory of completed, unfinished, uncertain and deliberately deferred research. **An entry does not need to be finished to belong here.**
@@ -71,6 +71,9 @@ These are **Knowledge Base research candidates**, recovered from [SonecBot TODO.
 | **Graphics – turret swivel projection without additional sprite** | Backlog | Evidence missing | Mentioned in historical handoff. Identify actual implementation, projection math, source and test case before extracting a reusable technique. |
 | **Graphics – sky/cloud cylinder technique from another project** | Deferred | Evidence missing | Historical candidate references an unspecified other project. Verify accessible source, permission/license and actual implementation before claiming a technique. |
 | **Sound architecture – event ownership and duplicate playback** | Backlog | Design decision / proposal | SonecBot notes propose triggering reusable sounds in the owning shared event/function rather than only actor-specific code. First inventory sound triggers and prevent duplicate playback; no implementation/test approval. Separate from HTML5 crackling. |
+
+| **AGK language – unsupported Max() calls** | Backlog | Locally tested (developer compiler error and subsequent successful menu test); correction code-reviewed | SonecBot [failing revision](https://github.com/ChristianEngel19820128/SonecBot/blob/98809d0cb764c942ab8cd0fe50af4b35c519d647/source/sonec/intro_paintball.agc), line 168: `"Max" is not a recognised function or command`. [Correction](https://github.com/ChristianEngel19820128/SonecBot/commit/d3b121daee5dde2e583e3597c0745f6b1ddc3136) uses explicit comparisons for the RGB lower bound. AGK version not recorded; verify minimal examples and documented alternatives before generalizing. |
+| **AGK language – Left, Right and Mid as variable names** | Backlog | Developer-reported language pitfall; Evidence missing for exact reproduction | SonecBot developer recalls identifier conflicts with these names (26 November 2026). Exact historical source revision and compiler messages not yet located. Test each identifier separately, including case and typed declarations; compare descriptive alternatives such as LeftEdge and RightEdge. Do not assert universal reserved-word behavior before verification. |
 
 **Triage boundary:** project-specific reports about player movement feel, damage balancing, HUD polish, roadmap features or external tester feedback remain in the **SonecBot project workflow**, not automatic Knowledge Base findings. The TODO is an intake register: capture ideas first, verify exact revision and evidence later. Existing timing/spawn and keyboard/gamepad topics are not duplicated as new articles merely because they appear in source handoffs.
 
