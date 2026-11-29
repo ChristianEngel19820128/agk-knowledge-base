@@ -113,6 +113,53 @@ These are **Knowledge Base research candidates**, recovered from [SonecBot TODO.
 - **Conditions / missing evidence:** 60-second V3 HTML5 diagnostics, approximately 60 FPS, developer-reported AGK compile and B03 28/28 plus B03e 72/72 self-tests. CSV blocked on HTML5; no frame-identical workload, independent GPU timing, statistical confidence intervals or isolated GPU/heap-release measurement. Exact browser/AGK version and hardware for each run were not consistently recorded. Separate sessions are not controlled A/B comparisons. Windows observations and coarse RAM readings are recorded in the pinned technical source.
 - **Next action when selected:** Draft a focused experiment article (or separate hot-path and resource-loading articles if helpful), verify source and licensing, explain the reproduction fixture, include negative results, and separate custom loop/lookup costs from unproven AGK internals. State when to use / not use pools; retain exact transforms for applications requiring continuity. Review with owner before publication. No production strategy is implied by this candidate.
 
+### Follow-up: particle update, dense arrays and ordinary gameplay (N–Q, 29 November 2026)
+
+**Work status: Backlog. Evidence status: Locally tested / Code-reviewed; Hypothesis for internal engine mechanisms and transfer to other systems.** These findings extend the same experiment candidate, not a separate production decision.
+
+- [Pinned extended technical record (A–Q and gameplay)](https://github.com/ChristianEngel19820128/SonecBot/blob/4f7cf52d12770fac9bfdddb5038572182a5da70b/TECHNICAL.md#L630), [consolidated results commit](https://github.com/ChristianEngel19820128/SonecBot/commit/4f7cf52d12770fac9bfdddb5038572182a5da70b).
+- [Particle insertion and emission](https://github.com/ChristianEngel19820128/SonecBot/blob/4f7cf52d12770fac9bfdddb5038572182a5da70b/source/sonec/smoke.agc#L510-L589), [N/O/P/Q update functions](https://github.com/ChristianEngel19820128/SonecBot/blob/4f7cf52d12770fac9bfdddb5038572182a5da70b/source/sonec/smoke.agc#L591-L675), [exact-angle fallback](https://github.com/ChristianEngel19820128/SonecBot/blob/4f7cf52d12770fac9bfdddb5038572182a5da70b/source/sonec/smoke.agc#L829-L839), [dense draw path](https://github.com/ChristianEngel19820128/SonecBot/blob/4f7cf52d12770fac9bfdddb5038572182a5da70b/source/sonec/smoke.agc#L905), [ordinary gameplay comparison controls](https://github.com/ChristianEngel19820128/SonecBot/blob/4f7cf52d12770fac9bfdddb5038572182a5da70b/source/sonec/explosion_debug.agc#L1991-L2035).
+- All timings below are mean milliseconds per measured frame (not per particle). V3 emission is a diagnostic smoke/jet fixture measurement; gameplay emission is instrumented real SmokeAdd work and is not directly comparable to V3. The developer reported AGK compile and B03 28/28 plus B03e 72/72 self-tests for all five revisions.
+
+| Tested revision | Comparison | Smoke update ms | Smoke draw ms | Emission ms | Developer checks |
+| --- | --- | --- | --- | --- | --- |
+| [9b50cf1](https://github.com/ChristianEngel19820128/SonecBot/commit/9b50cf13533e0cfc88af80b4d00146290106681c) | J/N: omit continuous angle update | 2.23 / 1.94 | 3.00 / 3.05 | 0.43 / 0.43 | 8/8 |
+| [cc80363](https://github.com/ChristianEngel19820128/SonecBot/commit/cc80363ff1a8059ba10031f54ebc9dfbef04a1a9) | N/O: reciprocal lifetime | 1.97 / 1.89 | 3.08 / 3.06 | 0.43 / 0.44 | 8/8 (subsequent confirmation) |
+| [f2b9068](https://github.com/ChristianEngel19820128/SonecBot/commit/f2b906880323700cb3f21e301ba5834ccfe67793) | J/N/O/P: flat motion inputs and cumulative control | 2.23 / 1.99 / 1.87 / 1.80 | 2.99 / 3.05 / 3.03 / 3.02 | 0.42 / 0.43 / 0.43 / 0.45 | 8/8 |
+| [da57088](https://github.com/ChristianEngel19820128/SonecBot/commit/da570885e3213c077c24cc69a4e368e235a0024a) | P/Q: ordered dense array | 1.80 / 1.69 | 3.02 / 2.82 | 0.43 / 0.20 | 8/8 |
+| [22f32b5](https://github.com/ChristianEngel19820128/SonecBot/commit/22f32b533e30076a149d86abe08714d7b775f0bf) | Original/Q: ordinary gameplay (unmatched workload) | 0.53 / 0.46 | 0.73 / 0.77 | 0.06 / 0.05 (real emit) | 9/9 |
+
+#### Reusable update and storage findings
+
+- **N — Locally tested / Code-reviewed:** Do not recompute continuous rotation when the incremental sprite pool does not consume it. Recover the exact angle only on the fallback path. J/N update 2.23/1.94 ms (13.0% reduction). A translated Float32 check recovered integer age for all 2,027,250 valid age/lifetime pairs in the current 1800–2700 ms domain. This is not an AGK runtime test; the rare exact/cache fallback was not deliberately forced in the developer test.
+- **O — Locally tested / Code-reviewed:** Precompute the reciprocal of immutable lifetime at birth, multiply by age instead of dividing at every update; retain integer expiry and absolute-time movement. N/O 1.97/1.89 ms update (4.1% reduction), emission 0.43/0.44 ms. In the translated Float32 model, 491,897 of 2,027,250 fractions differed, maximum absolute error about 5.96e-8; integer age recovery remained correct. Of 83,117,250 alpha combinations, 12,117 differed by at most one alpha unit. A sampled 12,000-trajectory model (7,688,830 age queries) produced 309 differing size/angle index pairs, at most one step per dimension. These are model checks, not bit-identical or exhaustive runtime equivalence. Small timing differences need repetitions.
+- **P — Locally tested / Code-reviewed:** Copy four immutable motion inputs (origin X/Y and velocity X/Y) into direct float fields at birth; retain nested output position and the same arithmetic. O/P update 1.87/1.80 ms, emission 0.43/0.45 ms. The experimental shared type grew by 16 bytes of float payload per particle; actual engine allocation and individual access costs were not isolated. In the J/N/O/P comparison, J to P update decreased from 2.23 to 1.80 ms (19.3%).
+- **Q — Locally tested / Code-reviewed:** For self-contained particles without external index handles, append new particles and remove expired entries in order instead of searching for the first disabled slot. Iterate only live entries, removing the per-entry Enabled tests from update and draw. When removing at the current index, revisit that index because the next element has shifted into it; increment only after processing a survivor. A translated simulation passed all 131,071 deletion patterns for lengths 0–16 (each survivor processed once in relative order). Not an AGK runtime or complexity proof.
+- **Q quantitative result — Locally tested:** P/Q update 1.80/1.69 ms (-6.1%), draw 3.02/2.82 ms (-6.6%), diagnostic emission 0.43/0.20 ms (-53.5%). Sum of those three measurements 5.25/4.71 ms (-10.3%). This tests a bundle (append, ordered removal, no inactive traversal/guards), not Remove alone. No universal peak-frame benefit. The cumulative J/Q comparison across sessions is 2.23/1.69 ms update (-24.2%) and 5.64/4.71 ms for the three reported measurements (-16.5%); not a matched run or independent additive frame savings.
+- **Constraints — Code-reviewed / Hypothesis:** Check external index references, ownership of resources, collision semantics, mutation during traversal and draw order before compacting. Ordered Remove preserves the order of survivors but appending changes the placement of newly born particles relative to first-free reuse; alpha blending and assignment of random colors may differ. Developer visual acceptance was positive. AGK's internal storage structure and Remove complexity in HTML5 remain unknown; do not infer linked lists or constant-time deletion from these tests.
+
+#### Ordinary gameplay validation (separate evidence)
+
+| Metric | Original | Q |
+| --- | ---: | ---: |
+| Measured duration (s) | 163.9 | 134.1 |
+| Rounds | 2 | 1 |
+| Frame intervals | 7295 | 5810 |
+| Smoke births | 2834 | 2872 |
+| Births per measured second (approx.) | 17.29 | 21.42 |
+| Slots at final HUD sample | 170 | 53 |
+| Mean smoke draw/update/real emission (ms) | 0.73 / 0.53 / 0.06 | 0.77 / 0.46 / 0.05 |
+| Sum of these three measurements (ms) | 1.32 | 1.28 |
+| Mean/max frame (ms) | 22.47 / 60 | 23.08 / 78 |
+| Frames above 50 ms | 6 | 60 |
+
+**Locally tested:** Q (2,640 shared-image sprite variants, 39 ms build) passed functional gameplay and visual checks. Its birth rate was about 24% higher with slightly lower measured update and emission means; the sum of three smoke measurements was about 3% lower. The runs differed in duration, round count, enemy/cloud/weapon load and texture source. Final slot counts are not average active particle counts (original includes inactive slots). No overall FPS improvement, better frame-time tails, controlled per-particle cost or long-term memory benefit is established. No production adoption at the pinned source revision. Raw screenshots remain in chat, not in this entry.
+
+#### Transfer candidates and future article scope
+
+- **Code-reviewed / Hypothesis:** [Cloud management](https://github.com/ChristianEngel19820128/SonecBot/blob/4f7cf52d12770fac9bfdddb5038572182a5da70b/source/sonec/cloud.agc#L97) and [jetfire management](https://github.com/ChristianEngel19820128/SonecBot/blob/4f7cf52d12770fac9bfdddb5038572182a5da70b/source/sonec/jetfire.agc#L72) use first-free/Enabled patterns and are candidates for independent experiments. Flash has external index bindings; flame includes gameplay collision behavior. Do not apply compact arrays indiscriminately or assume multiplicative gains across systems.
+- **Design decision / proposal:** When selected for article development, separate hot-loop arithmetic/data layout, dense versus sparse storage, and sprite resource loading where appropriate. Include negative tests, absolute timings and workload, distinguish translated checks from AGK execution, and give a reproducible method for testing insertion/removal semantics and visual ordering. Profile update, rendering and emission together, avoid optimizing a subsystem solely because it is easy to optimize, and distinguish functional gameplay acceptance from matched performance measurement. Preserve the existing source and licensing review gate.
+
 ## Intake checklist for every new idea
 
 1. Record a **short, precise candidate**, even when it is currently just a question.
