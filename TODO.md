@@ -79,6 +79,40 @@ These are **Knowledge Base research candidates**, recovered from [SonecBot TODO.
 
 **Triage boundary:** project-specific reports about player movement feel, damage balancing, HUD polish, roadmap features or external tester feedback remain in the **SonecBot project workflow**, not automatic Knowledge Base findings. The TODO is an intake register: capture ideas first, verify exact revision and evidence later. Existing timing/spawn and keyboard/gamepad topics are not duplicated as new articles merely because they appear in source handoffs.
 
+## Candidate intake: HTML5 sprite-pool and particle hot-path experiments (29 November 2026)
+
+**Candidate:** AGK HTML5 particle rendering, precomputed sprite transformations and resource ownership. **Work status: Backlog. Evidence status: Locally tested (developer-reported SonecBot runs); Code-reviewed (custom implementation); Hypothesis for unisolated engine mechanisms.** No standalone article or universal engine-performance claim yet. This intake does not change the current SonecBot work priority.
+
+### Durable source and experiment index
+
+- [Pinned complete technical record (A–M)](https://github.com/ChristianEngel19820128/SonecBot/blob/e9ea223c3680dc20c88fee339112c4e8cca1f949/TECHNICAL.md#L630) — detailed timing, build times, RAM observations, test acceptance, implementation decisions and limitations; [result commit](https://github.com/ChristianEngel19820128/SonecBot/commit/e9ea223c3680dc20c88fee339112c4e8cca1f949).
+- [Pinned experiment setup and cleanup](https://github.com/ChristianEngel19820128/SonecBot/blob/e9ea223c3680dc20c88fee339112c4e8cca1f949/source/sonec/smoke.agc#L93-L256), [lookup and cache logic](https://github.com/ChristianEngel19820128/SonecBot/blob/e9ea223c3680dc20c88fee339112c4e8cca1f949/source/sonec/smoke.agc#L586-L698), [lean drawing functions](https://github.com/ChristianEngel19820128/SonecBot/blob/e9ea223c3680dc20c88fee339112c4e8cca1f949/source/sonec/smoke.agc#L699-L764), [generic sprite helpers](https://github.com/ChristianEngel19820128/SonecBot/blob/e9ea223c3680dc20c88fee339112c4e8cca1f949/source/sonec/sprite.agc) and [V3 diagnostic controls](https://github.com/ChristianEngel19820128/SonecBot/blob/e9ea223c3680dc20c88fee339112c4e8cca1f949/source/sonec/explosion_debug.agc).
+- Test history below links to each tested **code revision**; the consolidated technical record contains the developer's results. Preserve unsuccessful variants, not only the final optimization. Raw chat screenshots are not archived by this entry; the transcribed measurements and acceptance reports are retained in Git.
+
+| Tested revision | Comparison | Mean smoke-draw ms (in comparison order) |
+| --- | --- | --- |
+| [e4ad5ce](https://github.com/ChristianEngel19820128/SonecBot/commit/e4ad5cee82c4e953d25c1e95b3802ef3ef9fda37) | A/B/C: original, exact cloud, transform pool | 3.40 / 3.70 / 5.95 |
+| [3c46ba8](https://github.com/ChristianEngel19820128/SonecBot/commit/3c46ba8e7bc83e820d119f5d0a82e7365bd07395) | B/C/D: idle allocation control | 3.80 / 5.90 / 3.78 |
+| [471b2c3](https://github.com/ChristianEngel19820128/SonecBot/commit/471b2c3c058cd049878f249717dbed346bcbee19) | C/D/E: lookup-only control | 5.88 / 3.94 / 6.65 |
+| [c07765a](https://github.com/ChristianEngel19820128/SonecBot/commit/c07765a762eb41c3345f752b869797980abfe992) | D/E/F: flat array and fixed parameters | 4.02 / 6.84 / 6.24 |
+| [8bd0844](https://github.com/ChristianEngel19820128/SonecBot/commit/8bd08443d54e9a933a3925203441784cf541a6dd) | E/F/G: threshold cache (plus A baseline) | 6.72 / 6.26 / 5.37; A 3.48 |
+| [e42c900](https://github.com/ChristianEngel19820128/SonecBot/commit/e42c900f5d8d5b8fb5bb8f877312df99d7928411) | D/E/F/G/H: active cached pool | 4.21 / 6.70 / 6.22 / 5.46 / 4.88 |
+| [0da42ef](https://github.com/ChristianEngel19820128/SonecBot/commit/0da42efa2d9eb9d246deef4da5ce30d8704da561) | D/H/I: incremental animation | 4.25 / 4.85 / 4.43 |
+| [d0e2840](https://github.com/ChristianEngel19820128/SonecBot/commit/d0e2840ff0798df80c94c2455650264aefe8977d) | D/I/J: dedicated lean step draw | 4.18 / 4.36 / 2.98 |
+| [d51f383](https://github.com/ChristianEngel19820128/SonecBot/commit/d51f3834088d34cdb71e0ed14730665bec9ec206) | D/J/K: fair lean exact control, browser restarted | 4.34 / 3.04 / 3.36 |
+| [65c19c0](https://github.com/ChristianEngel19820128/SonecBot/commit/65c19c02574bc611785f17049239270ba0208b4b) | J/K/L: small directly loaded pool | 3.04 / 3.36 / 3.06 |
+| [7e7df0e](https://github.com/ChristianEngel19820128/SonecBot/commit/7e7df0e304e16053d92aa9a6fd3d3be856a3fd74) | L/M: direct versus shared image, identical small pool | 2.99 / 2.96 |
+
+### Findings to develop into a future article
+
+- **Locally tested:** An idle pool of 2,640 sprites did not add measurable steady-state draw overhead in B/D; the original active pool C was slower. Lookup-only E reproduced the major overhead without drawing pool IDs. F improved the flat-ID lookup and removed repeated type-parameter accesses together; their individual costs are not isolated.
+- **Locally tested / Code-reviewed:** Age-threshold caching G/H, precomputed incremental size/angle steps I and a dedicated lean loop J progressively reduced custom overhead. The incremental schedule is an approximation near quantization boundaries, not exact continuous animation. Visual acceptance was reported for the tested pool modes.
+- **Locally tested:** In the direct D/J/K comparison, D to K reduced mean smoke draw by 0.98 ms; K to J reduced it by a further 0.32 ms (9.5%). The sum of smoke draw, smoke update and diagnostic emission was 6.02 ms for K and 5.72 ms for J. J/K repeated 3.04/3.36 ms in the next run. This supports a modest pool advantage in this scene, not a universal AGK advantage or improved frame-time tails.
+- **Locally tested:** Changing from five 900x1280 cloud images and 2,640 variants to one 100x100 smoke PNG and 528 variants did not yield a clear additional draw gain (J/L 3.04/3.06 ms). This changes several factors together; texture size and pool size are not independently isolated.
+- **Locally tested / Code-reviewed:** With the same small image, 44 size steps, 12 angle steps and lean draw/step algorithm, L used repeated `LoadSprite`, M used one `LoadImage` and shared `CreateSprite`. Build time 391 vs 6 ms (~65.2x); draw 2.99 vs 2.96 ms, reported RAM 300 MB in both. This is a strong local build-time result, not proof of equal GPU memory usage or engine-internal texture ownership.
+- **Conditions / missing evidence:** 60-second V3 HTML5 diagnostics, approximately 60 FPS, developer-reported AGK compile and B03 28/28 plus B03e 72/72 self-tests. CSV blocked on HTML5; no frame-identical workload, independent GPU timing, statistical confidence intervals or isolated GPU/heap-release measurement. Exact browser/AGK version and hardware for each run were not consistently recorded. Separate sessions are not controlled A/B comparisons. Windows observations and coarse RAM readings are recorded in the pinned technical source.
+- **Next action when selected:** Draft a focused experiment article (or separate hot-path and resource-loading articles if helpful), verify source and licensing, explain the reproduction fixture, include negative results, and separate custom loop/lookup costs from unproven AGK internals. State when to use / not use pools; retain exact transforms for applications requiring continuity. Review with owner before publication. No production strategy is implied by this candidate.
+
 ## Intake checklist for every new idea
 
 1. Record a **short, precise candidate**, even when it is currently just a question.
