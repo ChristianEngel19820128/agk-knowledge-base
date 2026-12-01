@@ -1,6 +1,6 @@
 # AGK Knowledge Base – TODO and evidence backlog
 
-**Updated:** 29 November 2026  
+**Updated:** 1 December 2026  
 **Repository:** `ChristianEngel19820128/agk-knowledge-base`  
 **Branch:** `main`  
 **Purpose:** A durable inventory of completed, unfinished, uncertain and deliberately deferred research. **An entry does not need to be finished to belong here.**
@@ -169,6 +169,15 @@ These are **Knowledge Base research candidates**, recovered from [SonecBot TODO.
 5. Specify the **missing evidence / next discriminating test** and whether an article already covers part of it.
 6. Keep one primary current focus; do not attempt to complete every backlog item in parallel.
 7. When authorized, update the relevant articles and then the TODO with actual outcomes. Retain historical failed tests and deferred questions.
+
+## Candidate intake from SonecBot Jetfire J4 (1 December 2026)
+
+Owner requested transfer of these reusable AGK findings into the Knowledge Base backlog. No article or engine-wide claim is approved by this intake.
+
+| Candidate / category | Work status | Evidence status | Source / missing work |
+| --- | --- | --- | --- |
+| **AGK language – function calls in return expressions** | Backlog | Locally tested compiler failure (developer); correction Code-reviewed, retest pending | [SonecBot failing source, line 431](https://github.com/ChristianEngel19820128/SonecBot/blob/3bdbf8b8ffda93060b9b9388bcfa2409805a2c8c/source/sonec/jetfire_debug.agc#L428-L431): `endfunction GetSpriteVisible(SpriteID)` reports `Cannot use a function call here`. [Correction](https://github.com/ChristianEngel19820128/SonecBot/commit/71ca85b3025f7bdb7bdeb02221ca1816f224172f) assigns the result to a typed local integer and returns that variable. Conservative project rule: avoid direct calls in both `endfunction` and `exitfunction` return expressions. Only the displayed endfunction case is confirmed by this report; isolate both forms, built-in versus user-defined functions and expression variants, record compiler version and corrected compile. Consider a static analyzer warning after verification. |
+| **Rendering – manual DrawSprite visibility, Render/Sync versus Swap** | Backlog | Locally observed regression (developer); Code-reviewed source difference; proposed cause and correction pending runtime confirmation | [J4 failing pool](https://github.com/ChristianEngel19820128/SonecBot/blob/f6632cec1510ae1b0fd058de884bf85aafb47549/source/sonec/jetfire.agc), [working Flame pool reference](https://github.com/ChristianEngel19820128/SonecBot/blob/f6632cec1510ae1b0fd058de884bf85aafb47549/source/sonec/flame.agc), [visibility correction](https://github.com/ChristianEngel19820128/SonecBot/commit/3bdbf8b8ffda93060b9b9388bcfa2409805a2c8c), [official DrawSprite docs](https://appgamekit.com/documentation-studio/Reference/Sprite/DrawSprite.htm). All four Jetfire streams disappeared after pooled sprites were hidden; 331/331 state tests passed. Developer explains sprite must be visible during manual draw, may be hidden afterwards to avoid duplicate automatic rendering, and need not be hidden in a manual Swap-only path. Docs mention hiding before Render/Sync, not explicitly visibility during DrawSprite. Reproduce visible/hidden at draw and afterwards with Swap versus Render/Sync; record platform/version and visual output. Correction was blocked by separate compiler error at intake, not yet visually verified. Extend existing rendering topic only after evidence review. |
 
 ## Handoff / resumption notes
 
