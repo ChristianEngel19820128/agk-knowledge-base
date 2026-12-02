@@ -1,5 +1,7 @@
 # Timing and frame rates in AGK projects
 
+> **Current implementation reference:** [Math and timing](../references/math-and-timing.md). The following comparisons describe their pinned historical source, not a required current game configuration.
+
 **Work status:** Published  
 **Evidence status:** Code-reviewed at pinned revisions; selected visual comparisons locally tested by the SonecBot developer; causality for the original perceived jitter remains a hypothesis.  
 **Scope:** Custom timer and update code used by SonecBot and Crystal Columns; not a claim that AGK itself has a timing defect.
@@ -38,6 +40,8 @@ movementFactor = elapsedMilliseconds * 0.001 * range * multiplier
 In an earlier SonecBot revision, the multiplier used `1000 / Span`, which could discard a fractional component in integer arithmetic. Commit [d536043](https://github.com/ChristianEngel19820128/SonecBot/commit/d536043) changed it to `1000.0 / Span` and the developer reported no regression in the 60/120 FPS comparison.
 
 **Important:** At `Span = 10`, both calculations yield 100. The change is relevant for other spans with nonintegral quotients. The original jitter was **not** demonstrated to result from this division.
+
+The broader evaluation of nested expressions, mixed operand types and float assignment targets has not been isolated. See [LANG-005](../AGK-CORE.md#lang-005--make-fractional-arithmetic-explicit) and [MATH-001](../references/math-and-timing.md#math-001--fractional-arithmetic-and-precomputed-reciprocals).
 
 Cross-check: [Crystal Columns timer](https://github.com/ChristianEngel19820128/Crystals/blob/2d4ac7e61133e6be17fe26e565116223f76c9134/source/crystals/timer.agc#L34-L85).
 
