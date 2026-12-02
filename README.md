@@ -1,60 +1,69 @@
 # AGK Knowledge Base
 
-**Practical findings, reproducible experiments, and debugging notes for AppGameKit Studio.**
+**Practical implementation references, explanations and reproducible experiments for AppGameKit Studio / Tier 1.**
 
-This independent, community-oriented knowledge base collects lessons learned while building games with [AppGameKit Studio](https://www.thegamecreators.com/product/app-game-kit). It begins with the public development histories of **SonecBot** and **Crystal Columns (Crystals)**.
+An independent, public knowledge base for developers and automated development agents working across AGK projects. It is not official AGK documentation or a catalogue of confirmed engine bugs. SonecBot and Crystal Columns are initial evidence sources, not dependencies.
 
-The aim is to distinguish what code actually does, what developers observed in a particular environment, and what still needs verification. This is a growing field notebook, **not** official AppGameKit documentation or a catalogue of confirmed engine bugs.
+## Start here
 
-> **Living knowledge base:** the initial v0.1 articles are retained, and newer findings are added as evidence becomes available. For the **full inventory of current, draft, deferred and not-yet-verified topics**, use the [TODO and evidence backlog](TODO.md). This is the single source of truth for work and evidence status.
+For any AGK code generation, implementation change or code review:
 
-## Browse the knowledge base
+1. Read [AGK-CORE.md](AGK-CORE.md) in full **before writing or reviewing code**. It contains preventive language, compiler and implementation precautions.
+2. Select the affected technical references below and read them before implementation. Read additional references when the change crosses subsystem boundaries.
+3. Use articles for explanations and experiments or pinned sources for detailed evidence when needed. Do not load the entire knowledge base or the historical backlog for every task.
+4. Check applicability to the actual project, AGK version, platform and architecture. Prefer newer applicable evidence when it supersedes older guidance; a newer hypothesis does not invalidate older verified evidence.
+5. Apply the relevant precautions during implementation and static review. If a necessary reference is inaccessible, disclose the gap; do not claim it was consulted.
 
-This curated list contains **Published** topic articles only. Articles in **Review**, unfinished candidates and the full evidence/status record are linked from the [TODO and evidence backlog](TODO.md); their status is maintained there rather than duplicated in this README.
+These are reading recommendations for external development agents, not permission to change any repository. Knowledge Base contributors must follow [AGENTS.md](AGENTS.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
-| Topic | What it covers |
+## Technical references
+
+| Reference | Read when working on |
 | --- | --- |
-| [Timing and frame rates](topics/timing-and-frame-rates.md) | Timer thresholds, real/virtual time, delta updates, integer-vs-float arithmetic and frame-dependent event probabilities |
-| [Rendering and pixel scaling](topics/rendering-and-pixel-scaling.md) | VSync requests, Windows OpenGL/Vulkan comparisons, subpixel positions, pixel snapping and sprite edge contrast |
-| [Collision and sprite scaling](topics/collision-and-sprite-scaling.md) | Double-scaling pitfalls, animated hit geometry, circle-to-box tests and collision ownership |
-| [Testing methodology](topics/testing-methodology.md) | How to report reproducible conditions and label the strength of each claim |
-| [Keyboard input and safe rebinding](topics/keyboard-input-and-rebinding.md) | Safe menu navigation, modal capture, duplicate assignments, persistence, defaults and developer-tested Windows/HTML5 behavior |
-| [Persistent settings: Windows vs. HTML5](topics/html5-persistence-and-settings.md) | Platform-specific storage, versioned settings, safe defaults, validation, and separately reported Windows/HTML5/browser tests |
-| [Browser exit versus desktop quit](topics/browser-exit-vs-desktop-quit.md) | Platform-aware ESC and QUIT handling, with code evidence from SonecBot and a historical Crystals HTML5 fix |
+| [Arrays and data types](references/arrays-and-data-types.md) | Insert/Remove, dense storage, external indices, UDTs, hot-path data layout |
+| [Sprites and resources](references/sprites-and-resources.md) | LoadImage, CreateSprite, sprite pools, ownership, loading and cleanup |
+| [Rendering](references/rendering.md) | DrawSprite, visibility, Render/Sync/Swap, draw order, pixel placement, VSync |
+| [Performance](references/performance.md) | Hot loops, lookup costs, caching, reciprocal arithmetic, profiling and fair comparisons |
+| [Math and timing](references/math-and-timing.md) | Float arithmetic, timers, movement, update cadence, random events |
+| [Collision](references/collision.md) | Scaled geometry, animated hitboxes, circle/box tests, multipart object ownership |
+| [Input](references/input.md) | Keyboard/controller navigation, rebinding, modal capture, defaults and recovery |
+| [HTML5](references/html5.md) | Browser export, persistence, exit, gamepad activation, caching and shortcuts |
+| [Audio](references/audio.md) | Overlapping effects, loop production and sound-event ownership (open observations/proposals) |
 
-### Reproducible experiments
+The core and technical references provide the current actionable guidance and explicit limits. Reference IDs are stable; follow the linked source for precise evidence. The [source project index](references/source-projects.md) lists pinned revisions, with recent evidence first.
+
+## Published explanatory articles
+
+- [Timing and frame rates](topics/timing-and-frame-rates.md)
+- [Rendering and pixel scaling](topics/rendering-and-pixel-scaling.md)
+- [Collision and sprite scaling](topics/collision-and-sprite-scaling.md)
+- [Testing methodology](topics/testing-methodology.md)
+- [Keyboard input and safe rebinding](topics/keyboard-input-and-rebinding.md)
+- [Persistent settings: Windows vs. HTML5](topics/html5-persistence-and-settings.md)
+- [Browser exit versus desktop quit](topics/browser-exit-vs-desktop-quit.md)
+
+## Experiments and historical evidence
 
 - [10 ms timer gate vs. every-update movement](experiments/frame-update-comparison.md)
 - [Growing flame circle vs. static axis-aligned box](experiments/circle-vs-box-collision.md)
 
-**More articles, including drafts under review:** browse the [TODO and evidence backlog](TODO.md). It links each topic and records what evidence is available or still missing; the README intentionally does **not** duplicate that evolving list.
+Historical results apply to the cited revisions and conditions, not necessarily the latest game implementation. The full particle A–Q measurements are linked from the performance and resource references.
 
-See [source projects and pinned references](references/source-projects.md) for original code and context.
+## Evidence and applicability
 
-## Evidence labels
+- **Locally tested:** developer-reported compile or runtime test; distinguish visual observations from measurements.
+- **Code-reviewed:** supported by inspected source at a known revision, not necessarily an executed test.
+- **Hypothesis:** plausible but unverified explanation.
+- **Design decision / proposal:** intended behavior, not a confirmed implementation or engine rule.
 
-- **Locally tested:** A developer ran the game and reported a specific observation. Include system and test conditions when known. A visual test is not a numerical measurement.
-- **Code-reviewed:** Verified from a particular source revision, but not necessarily run in a compiled AGK build.
-- **Hypothesis:** Plausible explanation not yet isolated by a decisive test.
-- **Design decision / proposal:** Intended or suggested game behavior, not proof of engine behavior or completed implementation.
+An observation with missing evidence is not an established technical claim. Explicitly identify unrecorded conditions. Work status (e.g. Published) is independent of evidence strength. Separate custom game wrappers, collision, timers and rendering from AGK built-ins; Windows results do not prove HTML5 behavior.
 
-Different parts of a document can have different evidence labels. A result on one renderer, GPU, refresh rate or game does **not** imply the same result everywhere.
+## Open work and contributions
 
-## Important scope limitation
+See [TODO.md](TODO.md) for the open work and candidate inventory. During the current restructuring it still retains the complete original evidence backlog; consult it when maintaining the Knowledge Base, not as routine implementation reading.
 
-The initial games use custom objects, timers, drawing wrappers and collision mathematics alongside AGK API calls. Bugs in those layers should **not** be attributed to AGK's built-in sprite collision or physics system without a separate minimal reproduction. Windows observations are not HTML5 test results.
+Report findings with the source revision, AGK version/platform, observed behavior, evidence, safe alternative and remaining limits. A short reference entry can be a complete contribution; a full article is optional. See [CONTRIBUTING.md](CONTRIBUTING.md) for the submission process and [AGENTS.md](AGENTS.md) for repository permissions.
 
-## Contributing
+## License and sources
 
-Corrections, independent reproductions, new hardware results and smaller test cases are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing an addition. Cite the AGK version, platform, source revision and test method whenever possible.
-
-## License
-
-This repository uses the [Unlicense](LICENSE). The reference projects also currently include Unlicense files; consult each project's license and source revision before copying substantial material. All examples in this knowledge base should be independently explained, attributed and safe to redistribute.
-
-## Reference games
-
-- [SonecBot](https://github.com/ChristianEngel19820128/SonecBot)
-- [Crystal Columns / Crystals](https://github.com/ChristianEngel19820128/Crystals)
-
-Other projects can be added after their code and test histories have been examined separately.
+This Knowledge Base uses the [Unlicense](LICENSE). Verify each source project's license at its cited revision before copying material. Initial sources: [SonecBot](https://github.com/ChristianEngel19820128/SonecBot) and [Crystal Columns](https://github.com/ChristianEngel19820128/Crystals). Further sources require separate review.
