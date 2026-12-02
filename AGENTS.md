@@ -1,89 +1,85 @@
-# AGK Knowledge Base – Repository Instructions
+# AGK Knowledge Base — Agent Instructions
 
-## Purpose
+Repository: `ChristianEngel19820128/agk-knowledge-base` · AppGameKit Studio / Tier 1.
+Maintain a public, project-independent technical reference for developers and automated agents. The owner decides scope, priorities, and publication. Reusable implementation guidance and reproducible evidence take precedence over article volume.
 
-Maintain a public, evidence-based AppGameKit Studio knowledge base. The goal is reproducible lessons, not unsupported claims about the engine or any reference game's behavior.
+**Protected work order:** Changes to AGENTS.md require an explicit organizational instruction. General write access, research requests and implementation approvals are insufficient. Present proposed rule changes in the conversation first.
 
-## Default permissions
+## 1. Entry and scope
 
-**Read-only by default.** Reviewing an issue or suggesting a correction does not authorize writing. Make repository changes only within the scope explicitly approved by the repository owner.
+1. Read AGENTS.md and [README.md](README.md); check the actual target branch HEAD. For maintenance, inspect the current [TODO.md](TODO.md) and affected documents. Do not rely on stale handoffs or assumed chat/file transfer.
+2. Before generating, changing or reviewing AGK code, read [AGK-CORE.md](AGK-CORE.md) in full and the affected technical references. For KB research, read the relevant existing entries before proposing changes. Check IDs and duplicates.
+3. Read articles, experiments and pinned source files only as needed. Consult historical Git versions only for a concrete historical or evidence question. Do not require the entire KB as routine implementation context.
+4. Identify the question, expected/observed behavior, applicable AGK version/platform, source revision and existing approval. Distinguish built-in AGK behavior from custom game code.
 
-- Work on `main` only when approved for this repository.
-- Do not modify SonecBot, Crystals or other source repositories as part of a Knowledge Base edit.
-- Do not alter `LICENSE` without explicit instruction.
-- Keep commits focused and do not rewrite history without approval.
-- Check existing files and current branch HEAD before writing.
+**Read-only by default.** Requests to investigate, review or collect ideas do not authorize a commit. Agree on concrete files, content and branch before writing. An existing approval remains valid for necessary steps within its agreed scope; a genuine expansion requires a separate proposal and approval. A candidate or TODO entry is not an implementation instruction.
 
-## Evidence and provenance
+- Work on `main` only with approval for this repository.
+- Do not modify SonecBot, Crystals or any other source repository as part of a KB change. Cross-repository work requires its own explicit instruction.
+- Do not change LICENSE, rewrite Git history, release or perform unrelated operations without explicit approval.
+- Keep commits focused and describe actual changes. Check existing files and real HEAD before writing; do not silently overwrite concurrent changes.
 
-Every technical finding needs a concrete source and a status:
+External agents use the reading instructions in README and AGK-CORE; this work order governs maintenance of the Knowledge Base, not the external project's permissions or game design.
 
-- **Locally tested:** developer-run test, with available conditions and limitations.
-- **Code-reviewed:** verified against pinned code, runtime behavior not necessarily confirmed.
-- **Hypothesis:** plausible but unproven.
-- **Design decision / proposal:** intended future behavior, not a verified implementation.
+## 2. Evidence and technical findings
 
-Separate AGK built-in features from custom game wrappers, collision helpers, sprite management, timers and physics. Never generalize single-machine behavior to all devices. Do not claim to have run AGK/HTML5 builds unless actually performed.
+Every finding needs a concrete source, scope, limitations and per-claim evidence status:
 
-Prefer a pinned commit and line-linked source. Verify the exact file content before quoting or editing it. Keep original source projects and their licenses distinct.
+- **Locally tested:** developer actually compiled or ran the relevant test; distinguish compile, visual, functional and measured results.
+- **Code-reviewed:** verified against inspected, pinned source; not a runtime guarantee.
+- **Hypothesis:** plausible but unproven explanation.
+- **Design decision / proposal:** intended behavior, not a confirmed implementation or engine rule.
+- **Evidence missing:** insufficient evidence for a claim. Use for backlog triage or explicitly identified open observations in references; never present it as verified guidance.
 
-## Writing
+Record AGK version, platform, renderer, hardware, tested revision and conditions when relevant; state **not recorded** or **not tested** rather than guessing. Prefer pinned commits and line links; inspect exact source before quoting or making technical claims. Separate AGK APIs from custom input, timers, drawing, sprite management, collision and physics. Do not infer universal engine defects from one project or system; use an isolated reproduction for engine-level claims where practical.
 
-- Main language: English.
-- Keep examples short, original or appropriately sourced.
-- Clearly identify open questions and follow-up experiments.
-- If data is missing, state that it was not recorded.
-- Review links and Markdown structure after edits.
+Prefer newer applicable, better-supported findings over superseded recommendations. A recent hypothesis does not override older verified evidence; different conditions may justify different recommendations. Surface contradictions and limitations, rather than silently changing the meaning of older tests.
 
-## Initial sources
+## 3. Document ownership and current knowledge
 
-- SonecBot: `ChristianEngel19820128/SonecBot`, active development on `develop`.
-- Crystal Columns: `ChristianEngel19820128/Crystals`, reference branch `main`.
+| Location | Leading responsibility |
+| --- | --- |
+| AGENTS.md | Protected, stable permissions and work rules; aim for roughly 8,000 characters, with justified exceptions for safeguards. |
+| README.md | Public entry point, reading rules and stable navigation. |
+| AGK-CORE.md | Compact preventive reference for frequent AGK language/compiler and implementation pitfalls; aim for roughly 6,000 characters, never omit essential safeguards just to meet a target. |
+| references/ | Selectively loaded technical guidance, stable IDs, short examples, evidence and applicability limits. |
+| references/source-projects.md | Pinned source and license provenance; recent applicable sources first. |
+| topics/ | Explanatory articles when extra context is useful. |
+| experiments/ | Reproducible tests, historical measurements, conditions and interpretation limits. |
+| TODO.md | Open investigations, deferred candidates, missing evidence and next active focus. No completed-work chronology or duplicate reference inventory. |
+| CONTRIBUTING.md | Submission, evidence and reference formatting procedure. |
 
-See [references/source-projects.md](references/source-projects.md). Further source projects require their own review.
+During the current migration, preserve the original TODO until coverage is verified and its cleanup is separately approved.
 
-## Grow with the source projects
+One finding has one leading location for full guidance. Short preventive summaries in the core and concise cross-links are useful; avoid duplicate detailed rules. Keep reference IDs stable when correcting or expanding evidence. A compact reference entry is a complete contribution; no new article is required.
 
-Regularly review new implementations, debugging results and test feedback from the source projects for reusable Knowledge Base material. The repository is also an implementation reference for later project work. Check existing articles and experiments first; record promising candidates in the source project's documentation with their evidence status and unresolved tests. A candidate is not a verified finding. Before adding an article, verify the actual source revision, relevant licensing, reproducibility, test conditions and limitations, and distinguish custom game code from AGK engine behavior. Do not upgrade an uncompiled or visually untested experiment to a proven solution. Keep important documentation current in each authorized commit; update the affected files rather than every file routinely.
+Replace outdated current guidance rather than accumulating dated development notes. Preserve older tested results in pinned experiments/source records and Git. Do not create full archive copies or reactivate finished/deferred work solely from historical entries. Keep documents compact without artificial compression; count characters, not lines, and explain necessary exceptions.
 
+Work status and evidence status are independent. Retain Backlog, Research, Draft, Review, Published and Deferred where relevant. Published means available, not universally proven. A published reference may identify an open observation if the uncertainty and missing evidence are explicit. Do not mark an unfinished investigation resolved merely because its observation has been documented.
 
-## Collaboration workflow learned from SonecBot (November 2026)
+## 4. Intake, research and approved changes
 
-Use this workflow for Knowledge Base research, edits, and cross-project comparisons. It complements the read-only default above; **a request to collect ideas or investigate does not authorize a commit**.
+1. Check baseline, existing references, source provenance and duplicates.
+2. Identify the narrow transferable finding and distinguish project choices from engine behavior. Present competing explanations and evidence gaps where relevant.
+3. Propose the leading destination, smallest useful change, scope and required verification. Obtain scoped approval.
+4. Implement coherent work packages independently within that scope; avoid unrelated rewrites or new research. Keep English as the main KB language, use short original or attributed examples and verify licensing.
+5. Check changed Markdown, links, IDs, evidence labels, actual source references and document ownership. Update affected documents at the same work-package boundary; do not routinely edit every file.
+6. Close with the actual commit/revision, what was verified, unresolved limitations and one next active focus. Update TODO when open work changes; remove completed tasks once their result is at the leading location. Preserve evidence in the reference or pinned sources, not in a growing handoff log.
 
-1. **Check the real baseline.** Read the current repository, branch, source files and existing articles. Confirm the actual HEAD and avoid relying only on chat recollections or stale handoffs. Prefer source links pinned to a commit.
-2. **Scope one outcome.** State the concrete question, the repository/files in scope, expected behavior and observed behavior. Determine whether this is an AGK API issue, custom game logic, a platform-specific interaction, or an open question.
-3. **Investigate before proposing changes.** Trace relevant code and test history. Present competing explanations, confidence and missing evidence; do not classify a symptom as an engine bug without an isolated reproduction.
-4. **Obtain explicit scoped approval.** Agree on the exact files, content and branch before writing. No unrelated code edits, game balancing, asset changes, release operations or writes to the source projects.
-5. **Make the smallest reviewable change.** Keep the existing historical record, use focused commits and cite tested/reviewed source revisions. Do not expand a documentation update into a new investigation automatically.
-6. **Test the claims at the right level.** Static source inspection is **code-reviewed**, not an AGK compile or runtime test. Only record local Windows/AGK Studio, HTML5/Apache, browser persistence or hosted itch.io-embed tests when actually performed and reported by the developer. These are distinct environments; passing one does not imply passing another. Report test cases, pass/fail counts, limitations and environment details when known.
-7. **Close the step and hand it off.** Update the affected documentation and [TODO.md](TODO.md) with what changed, supporting commit, actual evidence, unresolved questions and **one next active focus**. Finish or deliberately defer the current step before beginning another. Never mark unfinished items complete just to make a milestone look tidy.
+Capture reusable findings from source projects with revision, test evidence, safe alternatives and open questions. An external report is a candidate, not authorization to edit the KB or source project. No independent new investigation or runtime test is required merely to retain a clearly labeled observation. Use [CONTRIBUTING.md](CONTRIBUTING.md) for entry format.
 
-### Handling regressions and uncertain findings
+## 5. Tests, regressions and acceptance
 
-- A newly discovered regression reopens the relevant test gate. Reproduce the specific behavior, identify the actual code path, obtain approval for a focused fix and rerun the affected regression tests. Preserve the failed result as history rather than presenting the final pass as if no issue had occurred.
-- Mark a suspected mechanism as a **Hypothesis** until a discriminating test or reliable source analysis supports it; an observed improvement does not necessarily prove its root cause.
-- Use a minimal reproducible example when attributing behavior to AGK itself. Custom input mappings, timers, sprite transforms and collision geometry can explain symptoms without an engine defect.
-- If a test was not run, label it **not tested**, even if adjacent checks passed. Never claim that an assistant executed desktop builds, hardware tests, browser sessions or a hosted release when only the developer did.
-- Do not upgrade one developer's visual result to an instrumented measurement or to a universal rule for all browsers, GPUs and AGK versions.
+- Distinguish assistant source review, translated numerical/simulation checks and actual AGK compile/runtime tests. Never claim execution, screenshots, hardware tests, browser sessions or hosted releases not actually performed.
+- The developer performs local AGK builds and target-platform tests. Windows, local HTML5/Apache and hosted embeds are separate evidence environments. A summary test confirmation counts as such; missing individual logs are neither invented passes nor presumed failures.
+- Accepted evidence remains valid for its tested revision and conditions. Repeat only for a relevant regression, changed dependency/version/platform, applicability gap, or a stronger claim that requires evidence. HEAD changes alone are not a reason to repeat tests.
+- A newly discovered regression reopens the relevant test gate: identify the specific behavior and actual path, obtain approval for a focused correction and rerun affected checks. Preserve the failed result as historical evidence.
+- Select test scope according to risk. Optional, unavailable or deliberately deferred tests are not automatic blockers; distinguish those from required acceptance criteria. Report known test counts, conditions and limitations.
+- For performance, compare fair baselines and equivalent workloads, separate resource build/update/draw/emission, do not double-count nested timers, and distinguish average cost, frame tails, CPU/GPU timing and functional acceptance. See [testing methodology](topics/testing-methodology.md) and [performance](references/performance.md).
+- Code HEAD, tested revision and exported build may differ. Leave missing export SHAs open.
 
-### Knowledge backlog and evidence maturity
+## 6. Public scope and sources
 
-[TODO.md](TODO.md) is the durable inventory of candidates, including **incomplete, untested and deferred topics**. It is acceptable—and often preferable—to record a topic before its supporting evidence is complete. Add its source pointer and the precise missing test or fact rather than inventing certainty or opening a full article prematurely.
+Initial sources: SonecBot (`develop`) and Crystal Columns / Crystals (`main`). See [source-projects.md](references/source-projects.md). They are evidence sources, not dependencies. Further projects require verification of access, licensing, actual source revisions and evidence.
 
-Track two independent axes:
-
-- **Work status:** `Backlog` (captured), `Research` (sources under review), `Draft` (article being written), `Review` (evidence and Markdown being checked), `Published` (article exists in the Knowledge Base), `Deferred` (parked intentionally).
-- **Evidence status:** `Locally tested`, `Code-reviewed`, `Hypothesis`, `Design decision / proposal`, or `Evidence missing`. The first four match the established article-level terminology; **Evidence missing is a TODO-only triage label**, not a claim suitable for a published finding. A topic can contain mixed evidence: specify which claim has which status.
-
-`Published` means documented, **not** proven on every platform; a carefully labelled open hypothesis may remain in a published investigation. Multiple tests in different environments should retain their own provenance. Do not require every backlog entry to reach Published, and never erase open candidates solely to make a list appear finished.
-
-### Where each kind of information belongs
-
-- `AGENTS.md`: stable rules, permissions and workflow; avoid transient task lists here.
-- `TODO.md`: current focus, candidate inventory, status, missing evidence, ownership/source pointers and next actions.
-- `CONTRIBUTING.md`: evidence and Markdown expectations for individual contributions and articles.
-- `topics/` and `experiments/`: technical findings, reproducible comparisons, results and caveats.
-- `references/`: tested or reviewed source revisions and provenance.
-
-The Knowledge Base is public and source-oriented. Internal handoffs, unreviewed speculative snippets, and private project/user information should not be copied into public articles. For new sources or extensive code, verify licensing and attribution before publication.
+Do not copy private handoffs, secret tokens, private project/user information, unreviewed speculative snippets or material without redistribution rights into public documentation. Preserve original project licenses and attribution; verify source licensing before substantial reuse. No cross-project release, deployment or game-design decisions are part of KB maintenance.
