@@ -1,5 +1,7 @@
 # Rendering, VSync, and pixel scaling
 
+> **Current implementation reference:** [Rendering](../references/rendering.md), including the later manual DrawSprite visibility finding. The visual comparisons below are historical Windows evidence.
+
 **Work status:** Published  
 **Evidence status:** Local developer visual tests, pinned source review, and unresolved explanations.  
 **Scope:** Windows observations from SonecBot, with custom sprite drawing and diagnostics. **Not** a universal ranking of AGK renderers or graphics cards.
@@ -8,14 +10,14 @@
 
 In SonecBot, `SetVSync(1)` was requested on Windows in selected tests, while the F2 diagnostics displayed the selected renderer and the application's requested sync call. These values are helpful context, but do not independently prove that every displayed frame was tear-free.
 
-SonecBot's Windows reference build currently contains `#renderer "Basic"`, selecting the OpenGL-oriented AGK renderer. Earlier comparisons also used Vulkan (AGK Advanced/automatic selection). The developer reported that OpenGL looked calmer than Vulkan **on the specific tested system**:
+The pinned SonecBot Windows reference build contains `#renderer "Basic"`, selecting the OpenGL-oriented AGK renderer. Earlier comparisons also used Vulkan (AGK Advanced/automatic selection). The developer reported that OpenGL looked calmer than Vulkan **on the specific tested system**:
 
 - GPU: AMD Radeon RX 6600 XT
 - Monitor: Lenovo T24t-20
 - Tested refresh settings: approximately 59.94/60 Hz and 75 Hz
 - Observation: OpenGL generally appeared smoother, especially at 75 Hz; Vulkan exhibited more noticeable artifacts in some tests
 
-This is a **locally tested comparison**, not a measured latency benchmark or an official performance claim. The exact current driver, AGK and OS versions were not recorded with every observation.
+This is a **locally tested comparison**, not a measured latency benchmark or an official performance claim. The exact driver, AGK and OS versions were not recorded with every observation.
 
 **References:** [renderer and sync setup](https://github.com/ChristianEngel19820128/SonecBot/blob/6e10b3dcea542071aa8c9c7b2a35f2a3792d3be0/source/sonec/main.agc#L1-L70), [technical findings](https://github.com/ChristianEngel19820128/SonecBot/blob/6e10b3dcea542071aa8c9c7b2a35f2a3792d3be0/TECHNICAL.md).
 
