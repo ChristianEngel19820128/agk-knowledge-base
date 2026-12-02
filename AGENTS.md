@@ -49,7 +49,7 @@ Prefer newer applicable, better-supported findings over superseded recommendatio
 | TODO.md | Open investigations, deferred candidates, missing evidence and next active focus. No completed-work chronology or duplicate reference inventory. |
 | CONTRIBUTING.md | Submission, evidence and reference formatting procedure. |
 
-During the current migration, preserve the original TODO until coverage is verified and its cleanup is separately approved.
+**Document size exceptions:** AGENTS.md intentionally exceeds its 8,000-character guideline to retain the approved permission, evidence and acceptance safeguards. AGK-CORE.md slightly exceeds its 6,000-character guideline to retain preventive guidance and stable source links. These exceptions do not change the compactness targets.
 
 One finding has one leading location for full guidance. Short preventive summaries in the core and concise cross-links are useful; avoid duplicate detailed rules. Keep reference IDs stable when correcting or expanding evidence. A compact reference entry is a complete contribution; no new article is required.
 
