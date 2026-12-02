@@ -1,7 +1,7 @@
 # AGK Knowledge Base — Open work
 
 **Updated:** 2 December 2026  
-**Current focus:** Final acceptance of the reference-first organization: verify navigation, stable IDs, evidence boundaries and removal of transitional migration notices; prepare the six-point external-agent handover for O3. AGENTS.md changes still require explicit organizational approval. O3 itself belongs to the separate SonecBot organization workflow.
+**Current focus:** No active investigation selected. Review the next concrete reusable finding when a need arises; do not start optional validation automatically.
 
 This file tracks unresolved work only. Current guidance is in [AGK-CORE.md](AGK-CORE.md) and the [technical references](README.md#technical-references). The [complete pre-cleanup inventory and historical test records](https://github.com/ChristianEngel19820128/agk-knowledge-base/blob/fe438835e4fb7814e6dbc64605894b102fe1e25e/TODO.md) remain available in Git. Do not treat historical tasks as current instructions.
 
