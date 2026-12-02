@@ -1,5 +1,7 @@
 # Persistent settings in AppGameKit Studio: Windows vs. HTML5
 
+> **Current implementation reference:** [HTML5 and browser boundaries](../references/html5.md). This article retains the tested persistence design and its original evidence.
+
 **Work status:** Published  
 **Evidence status:** Code-reviewed SonecBot implementation; developer-reported local Windows and HTML5/Apache tests, plus a hosted itch.io Draft embed check for keyboard bindings  
 **Scope:** Application-defined persistence of gameplay preferences and input mappings. This is an example of a project architecture, **not** a guarantee of storage availability in every browser or proof of an AGK engine defect.  
