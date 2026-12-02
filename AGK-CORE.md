@@ -52,4 +52,4 @@ As a precaution use the same pattern for `exitfunction` when returning a functio
 - Arithmetic, motion and event rates: [math and timing](references/math-and-timing.md).
 - [Collision](references/collision.md), [input](references/input.md), [HTML5](references/html5.md), [audio](references/audio.md).
 
-Read only affected references. Use [testing methodology](topics/testing-methodology.md) for evidence and comparisons. During migration, [TODO.md](TODO.md) retains the original inventory; do not load routinely. New findings require evidence and scoped approval; see [AGENTS.md](AGENTS.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+Read only affected references. Use [testing methodology](topics/testing-methodology.md) for evidence and comparisons. [TODO.md](TODO.md) tracks unresolved work; do not load it routinely. New findings require evidence and scoped approval; see [AGENTS.md](AGENTS.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
