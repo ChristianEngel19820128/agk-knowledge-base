@@ -1,8 +1,20 @@
 # Source projects and revision provenance
 
-This document preserves the **source revisions used when drafting Knowledge Base v0.1** and records later source reviews in separate dated sections. The source projects are not dependencies, and their current branches may change after each snapshot.
+This document indexes pinned source revisions. Start with the newest applicable source evidence; the older v0.1 baseline remains historical provenance, not a current implementation guarantee. The source projects are not dependencies.
 
-## SonecBot
+## Recent source evidence (newest first)
+
+| Date | Pinned source / test record | Leading reference |
+| --- | --- | --- |
+| 1 Dec 2026 | [Jetfire accepted correction](https://github.com/ChristianEngel19820128/SonecBot/commit/71ca85b3025f7bdb7bdeb02221ca1816f224172f); direct return-call and manual visibility regressions | [AGK Core](../AGK-CORE.md), [rendering](rendering.md) |
+| 29 Nov 2026 | [Smoke A–Q and gameplay technical record](https://github.com/ChristianEngel19820128/SonecBot/blob/4f7cf52d12770fac9bfdddb5038572182a5da70b/TECHNICAL.md#L630); [A–M snapshot](https://github.com/ChristianEngel19820128/SonecBot/blob/e9ea223c3680dc20c88fee339112c4e8cca1f949/TECHNICAL.md#L630) | [Performance](performance.md), [arrays](arrays-and-data-types.md), [resources](sprites-and-resources.md) |
+| 29 Nov 2026 | [Identifier correction / grouped UDT output](https://github.com/ChristianEngel19820128/SonecBot/commit/e849b1d2909be90e301eadcef1a2d811d2941298) | [AGK Core](../AGK-CORE.md) |
+| Nov 2026 | [Max() correction](https://github.com/ChristianEngel19820128/SonecBot/commit/d3b121daee5dde2e583e3597c0745f6b1ddc3136) | [AGK Core](../AGK-CORE.md) |
+| 18 Nov 2026 | [Keyboard and settings implementation](https://github.com/ChristianEngel19820128/SonecBot/tree/2ddb1c93963dc38bbe3c17260e9bb7a6f8b40d8c); [Crystals historical browser-exit fix](https://github.com/ChristianEngel19820128/Crystals/commit/f2471121b5d7fc65e232d77cb236ebd6b4d71b1c) (review date, not original fix date) | [Input](input.md), [HTML5](html5.md) |
+
+The technical references carry individual source links, test conditions and evidence limitations. An updated snapshot is not a blanket replacement for unrelated earlier findings.
+
+## SonecBot — historical baseline
 
 - Project: [ChristianEngel19820128/SonecBot](https://github.com/ChristianEngel19820128/SonecBot)
 - Examined branch: `develop`
@@ -28,7 +40,7 @@ This document preserves the **source revisions used when drafting Knowledge Base
 
 - **Pinned reviewed code revision:** [`2ddb1c93963dc38bbe3c17260e9bb7a6f8b40d8c`](https://github.com/ChristianEngel19820128/SonecBot/tree/2ddb1c93963dc38bbe3c17260e9bb7a6f8b40d8c). This is a subsequent reference, **not** a replacement for the v0.1 baseline `6e10b3d`.
 - **Reviewed implementation files:** [`source/sonec/intro.agc`](https://github.com/ChristianEngel19820128/SonecBot/blob/2ddb1c93963dc38bbe3c17260e9bb7a6f8b40d8c/source/sonec/intro.agc), [`input.agc`](https://github.com/ChristianEngel19820128/SonecBot/blob/2ddb1c93963dc38bbe3c17260e9bb7a6f8b40d8c/source/sonec/input.agc), [`def_input.agc`](https://github.com/ChristianEngel19820128/SonecBot/blob/2ddb1c93963dc38bbe3c17260e9bb7a6f8b40d8c/source/sonec/def_input.agc).
-- **Knowledge Base draft:** [Keyboard input and safe rebinding](../topics/keyboard-input-and-rebinding.md), currently undergoing review. The article covers a custom menu-navigation regression, modal key capture, duplicate warnings, versioned input persistence and keyboard-only reset.
+- **Published article:** [Keyboard input and safe rebinding](../topics/keyboard-input-and-rebinding.md). The article covers a custom menu-navigation regression, modal key capture, duplicate warnings, versioned input persistence and keyboard-only reset.
 - **Test provenance:** SonecBot developer reported Windows and local HTML5/Apache acceptance, followed by a **12/12 hosted itch.io Draft embed smoke test** for the keyboard-enabled build. The [project handoff](https://github.com/ChristianEngel19820128/SonecBot/blob/develop/HANDOFF.md) records the reports but is a **moving documentation reference**; it is not itself a pinned test-log revision.
 - **Evidence limits:** source implementation was code-reviewed, but the Knowledge Base editor did not independently run AGK, Windows, HTML5 or itch.io. Gamepad mapping beyond the present implementation is deferred until future Real Alpha development and testing.
 
