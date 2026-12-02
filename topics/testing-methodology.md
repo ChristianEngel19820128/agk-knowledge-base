@@ -47,6 +47,18 @@ For the SonecBot movement work, F2 exposed movement steps, elapsed milliseconds 
 
 **Reference:** [SonecBot plate diagnostics](https://github.com/ChristianEngel19820128/SonecBot/blob/6e10b3dcea542071aa8c9c7b2a35f2a3792d3be0/source/sonec/plate.agc#L209-L290), [main debug keys](https://github.com/ChristianEngel19820128/SonecBot/blob/6e10b3dcea542071aa8c9c7b2a35f2a3792d3be0/source/sonec/main.agc#L165-L215).
 
+## Performance comparisons and regression evidence
+
+The later HTML5 particle experiments show why a fair control matters: compare an optimized pool with an equally lean exact-transform path, not only an older generic baseline. An idle allocation, lookup-only control and actual draw path can isolate different costs.
+
+- Measure construction, update, draw and emission separately; compare equivalent workloads, record actual frame intervals and do not add overlapping timers.
+- Distinguish CPU draw-call timing from GPU time. Report absolute times and mean/peak/tail behavior separately.
+- A translated numerical or deletion simulation is not an AGK compile/runtime test; a state-test pass does not establish visible output.
+- Functional acceptance under ordinary gameplay does not prove a performance gain when workload, duration or assets differ.
+- Reuse accepted evidence for its tested revision and conditions. Repeat tests only when relevant behavior, platform/version, dependency or evidence needs change, or a regression warrants it.
+
+See [performance and hot paths](../references/performance.md) for the actual A–Q comparisons and limitations.
+
 ## Example: distinguishing similar-looking symptoms
 
 **Observation:** A high-contrast chest edge appears to flicker while scrolling.
@@ -64,13 +76,13 @@ Useful comparisons:
 
 ## Reuse and publication checklist
 
-Before turning an investigation into a general article:
+Before publishing or revising a technical reference or article:
 
 - Are the source links pinned to tested/reviewed commits?
 - Could this be a **custom wrapper** problem rather than an AGK built-in issue?
 - Are version, platform and renderer assumptions explicit?
 - Is a developer's visual judgment distinguished from an instrumented metric?
-- Is the claim reproduced beyond one project/hardware setup?
+- If the claim is not reproduced beyond one project/hardware setup, is its scope explicit?
 - Are proposed fixes labelled as proposals until tested?
 - Does the article state what remains uncertain?
 
