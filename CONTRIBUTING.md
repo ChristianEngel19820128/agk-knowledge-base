@@ -15,7 +15,7 @@ Start with [README.md](README.md), [AGK-CORE.md](AGK-CORE.md) and the affected r
 | references/source-projects.md | Pinned source and license provenance |
 | TODO.md | Open investigations, deferred work, missing evidence and next actions |
 
-Use one leading location for the full guidance on each finding; short preventive summaries and cross-links are useful, but avoid maintaining the same detailed rule in several places. Do not create empty topics or articles merely to capture a candidate. During migration, preserve the original TODO inventory until its coverage is verified. The current [AGENTS.md](AGENTS.md) remains the authoritative repository work order, including approval and backlog requirements.
+Use one leading location for the full guidance on each finding; short preventive summaries and cross-links are useful, but avoid maintaining the same detailed rule in several places. Do not create empty topics or articles merely to capture a candidate. The current [AGENTS.md](AGENTS.md) remains the authoritative repository work order, including approval and backlog requirements.
 
 ## Report and accept a finding
 
@@ -38,7 +38,7 @@ Use the established evidence labels per claim:
 - **Design decision / proposal:** intended behavior, not a verified implementation.
 - **Evidence missing:** a backlog triage state for insufficient evidence, not a verified finding. Any referenced open observation must explicitly state the missing evidence and must not be presented as a general rule.
 
-Keep the independent work status model where relevant: Backlog, Research, Draft, Review, Published, Deferred. Published means available, not universally proven. The original TODO inventory remains intact during migration. Do not silently promote open candidates to confirmed guidance.
+Keep the independent work status model where relevant: Backlog, Research, Draft, Review, Published, Deferred. Published means available, not universally proven. Do not silently promote open candidates to confirmed guidance.
 
 Separate AGK built-in behavior from custom wrappers. Windows, local HTML5 and hosted embeds are distinct evidence environments. A translated simulation or static code inspection does not count as an AGK compile/runtime test. See [testing methodology](topics/testing-methodology.md).
 
