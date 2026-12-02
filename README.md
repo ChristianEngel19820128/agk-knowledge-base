@@ -60,7 +60,7 @@ An observation with missing evidence is not an established technical claim. Expl
 
 ## Open work and contributions
 
-See [TODO.md](TODO.md) for the open work and candidate inventory. During the current restructuring it still retains the complete original evidence backlog; consult it when maintaining the Knowledge Base, not as routine implementation reading.
+See [TODO.md](TODO.md) for open investigations and deferred candidates. Consult it when maintaining the Knowledge Base, not as routine implementation reading. Historical evidence is available through pinned sources and Git.
 
 Report findings with the source revision, AGK version/platform, observed behavior, evidence, safe alternative and remaining limits. A short reference entry can be a complete contribution; a full article is optional. See [CONTRIBUTING.md](CONTRIBUTING.md) for the submission process and [AGENTS.md](AGENTS.md) for repository permissions.
 
