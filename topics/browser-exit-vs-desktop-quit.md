@@ -1,5 +1,7 @@
 # Browser exit versus desktop quit in an AppGameKit Studio game
 
+> **Current implementation reference:** [HTML5 and browser boundaries](../references/html5.md). This article explains a historical project-specific exit correction.
+
 **Work status:** Published  
 **Evidence status:** Code-reviewed implementations in SonecBot and Crystals; developer-reported HTML5 behavior and historical correction  
 **Scope:** Custom exit handling in two AGK projects. **Not** an independently isolated or universal AGK engine defect.  
