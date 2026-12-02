@@ -1,5 +1,7 @@
 # Keyboard input and safe rebinding in AppGameKit Studio
 
+> **Current implementation reference:** [Input and safe rebinding](../references/input.md). For platform-specific storage and browser/controller constraints see [HTML5](../references/html5.md).
+
 **Work status:** Published  
 **Evidence status:** Code-reviewed implementation; locally tested as reported by the SonecBot developer (Windows, local HTML5/Apache and itch.io Draft embed)  
 **Scope:** Custom SonecBot input mapping, menu navigation, persistence and UI; **not a demonstrated defect or universal behavior of the AGK engine**  
@@ -176,10 +178,9 @@ The intermediate duplicate/menu-navigation Windows test initially exposed a fail
 
 ## Open questions / Real Alpha follow-up
 
-- **Gamepad controls and rebinding:** the existing game owns some analog/trigger input separately. SonecBot's current keyboard-oriented reset does **not** reset or remap gamepad assignments. Revisit this architecture when Real Alpha gamepad work is designed and tested; do not invent a mapping in advance.
+- **Gamepad controls and rebinding:** the existing game owns some analog/trigger input separately. The pinned keyboard-oriented reset does **not** reset or remap gamepad assignments. Revisit this architecture when Real Alpha gamepad work is designed and tested; do not invent a mapping in advance.
 - **Broader compatibility:** different browsers, keyboard layouts, gamepads, accessibility needs and save-storage policies remain to be tested independently.
 - **Error reporting:** the present save procedure validates data, but a separate user-facing storage-failure message is not established by this review.
-- **Existing-article consistency:** compare this draft with [testing methodology](testing-methodology.md), [timing and frame rates](timing-and-frame-rates.md) and related articles in a **separate review step**. Record contradictions or improvements first; do not silently rewrite them.
 
 ## References
 
