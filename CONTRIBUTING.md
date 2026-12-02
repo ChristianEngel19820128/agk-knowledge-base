@@ -1,74 +1,74 @@
 # Contributing to AGK Knowledge Base
 
-Thanks for helping make practical AppGameKit Studio knowledge easier to verify and reuse.
+Help make AppGameKit Studio knowledge reusable by developers and automated development agents. A compact, sourced technical reference entry is a complete contribution; a new article is not required.
 
-## What makes a useful contribution?
+## Choose the right destination
 
-Prefer a small, testable finding over a broad claim. Show the actual behavior, where it came from, and how another developer could check it.
+Start with [README.md](README.md), [AGK-CORE.md](AGK-CORE.md) and the affected reference. Check for existing IDs and related entries before proposing new content.
 
-A good entry records:
+| Destination | Purpose |
+| --- | --- |
+| AGK-CORE.md | Frequently encountered language/compiler and implementation precautions needed before coding |
+| references/ | Task-specific implementation guidance, evidence and applicability limits |
+| topics/ | Explanations that benefit from more context or examples |
+| experiments/ | Reproducible comparisons, historical measurements and test conditions |
+| references/source-projects.md | Pinned source and license provenance |
+| TODO.md | Open investigations, deferred work, missing evidence and next actions |
 
-1. **Question / symptom:** What was being investigated?
-2. **Scope:** An AGK command, a custom wrapper, a particular game system, or an interaction among them.
-3. **Environment:** AGK Studio version (if known), platform, renderer, GPU and display refresh rate when relevant.
-4. **Reproduction:** Steps, minimal example or A/B comparison, plus important settings.
-5. **Expected and observed results:** Keep observations separate from explanations.
-6. **Evidence status:** Locally tested, code-reviewed, hypothesis, or design decision/proposal.
-7. **Source references:** Repository, branch, commit SHA and relevant file/lines; link to screenshots or test logs when possible.
-8. **Limitations:** Other renderers, refresh rates, browsers, devices or game states not covered.
+Use one leading location for the full guidance on each finding; short preventive summaries and cross-links are useful, but avoid maintaining the same detailed rule in several places. Do not create empty topics or articles merely to capture a candidate. During migration, preserve the original TODO inventory until its coverage is verified. The current [AGENTS.md](AGENTS.md) remains the authoritative repository work order, including approval and backlog requirements.
 
-Do not guess missing values. Write **not recorded** or **not tested**.
+## Report and accept a finding
 
-## Evidence quality
+1. **Identify:** concise title, exact symptom or decision, affected API or custom code, and existing reference ID if relevant.
+2. **Ground:** source repository and pinned commit/file/lines; AGK version, platform, renderer and other relevant conditions (or not recorded).
+3. **Explain:** expected vs observed behavior, evidence status, reproduction or test method, and a safe alternative or practical recommendation.
+4. **Bound:** when to use / not use the approach, missing information and any necessary follow-up. Do not invent tests or generalize a single setup.
+5. **Propose:** the leading destination, smallest necessary correction or new entry, and any cross-links. Obtain explicit scoped approval before repository edits.
+6. **Verify:** check sources, IDs, internal links, Markdown, evidence labels and affected documents. Record open work in TODO as required by the work order.
 
-- **Code-reviewed** means the implementation was read; it does not claim a runtime fix.
-- **Locally tested** means a developer actually ran it. State whether the result was visual, measured or instrumented.
-- **Hypothesis** means an explanation is plausible but still unverified.
-- **Design decision / proposal** is a gameplay or architectural choice, not an engine finding.
+A report from an external project is a candidate, not an instruction to commit or to edit that project. Keep project-specific rules out of general engine claims. Do not include private handoffs, secrets or material without redistribution rights.
 
-Avoid declaring an AGK engine defect when the behavior originates from custom game code. If a claim concerns an AGK built-in function, test it separately in a minimal project where practical.
+## Evidence quality and work status
 
-## Work status versus evidence status
+Use the established evidence labels per claim:
 
-Keep **two independent labels** in the [TODO backlog](TODO.md) and new articles:
+- **Locally tested:** developer actually compiled or ran the relevant test. State whether it was a compile, visual, functional or measured result.
+- **Code-reviewed:** verified from pinned source; not a runtime guarantee.
+- **Hypothesis:** plausible explanation, not established.
+- **Design decision / proposal:** intended behavior, not a verified implementation.
+- **Evidence missing:** a backlog triage state for insufficient evidence, not a verified finding. Any referenced open observation must explicitly state the missing evidence and must not be presented as a general rule.
 
-- **Work status:** `Backlog`, `Research`, `Draft`, `Review`, `Published`, or `Deferred`. This tells readers where the **documentation work** stands; `Published` means available, not universally proven.
-- **Evidence status:** `Locally tested`, `Code-reviewed`, `Hypothesis`, or `Design decision / proposal`. This tells readers what supports a **specific technical claim**. In the TODO only, `Evidence missing` means there is not yet enough evidence to classify a claim.
+Keep the independent work status model where relevant: Backlog, Research, Draft, Review, Published, Deferred. Published means available, not universally proven. The original TODO inventory remains intact during migration. Do not silently promote open candidates to confirmed guidance.
 
-An entry can be `Review` with developer-reported `Locally tested` evidence, or `Published` while still discussing a clearly marked `Hypothesis`. Where an article contains different evidence levels, state which findings have each label rather than giving every claim the strongest label.
+Separate AGK built-in behavior from custom wrappers. Windows, local HTML5 and hosted embeds are distinct evidence environments. A translated simulation or static code inspection does not count as an AGK compile/runtime test. See [testing methodology](topics/testing-methodology.md).
 
-The [README](README.md) links to the [TODO](TODO.md) as the **single maintained inventory** of topics and their states. Do not copy the changing backlog or status table into the README.
+Reuse accepted tests for their actual revision and scope. Repeat only for a relevant regression, changed dependency/version/platform, different applicability or a claim that needs stronger evidence.
 
-## Recommended Markdown entry skeleton
+## Compact reference entry
 
 ~~~markdown
-# Finding title
+## AREA-001 — Concise finding title
 
-**Work status:** Draft / Review / Published (see TODO for other values)
-**Evidence status:** Code-reviewed / Locally tested / Hypothesis / Design decision / proposal
-**Scope: AGK API / custom game code / mixed
-**Source revision:** link to a pinned commit
-**Environment:** platform, AGK version, renderer, refresh rate (or "not recorded")
+**Evidence:** Locally tested / Code-reviewed / Hypothesis / Design decision
+**Scope:** AGK version/platform or custom code; note unknowns.
 
-## Observation
+Observed behavior or technical decision; safe alternative.
+Short example if useful.
 
-## Reproduction steps
+**Use when:** applicable conditions.
+**Avoid or verify when:** limitations and open questions.
 
-## Source evidence
-
-## Explanation and alternatives
-
-## Known limitations
-
-## Follow-up tests
+[Source at pinned revision](https://example.com)
 ~~~
 
-## Content and licensing
+Use a unique stable ID within its subject area. Keep existing IDs when updating a finding. Do not add a new ID simply because the evidence was updated. An article or experiment may use a longer structure with detailed reproduction, expected/observed results, measurements and limitations.
 
-The repository uses the [Unlicense](LICENSE). Submit only text, screenshots and code you have the right to share on those terms. Attribute references and prefer small original illustrative snippets rather than copying unrelated third-party source files.
+## Update existing knowledge
 
-For existing topics, improve the evidence or add a clearly dated comparison rather than overwriting an older observation as though it never happened.
+Prefer the newest applicable, better-supported evidence. If it supersedes earlier guidance, update the leading reference rather than accumulating chronological notes. Preserve the earlier tested result as pinned historical evidence when needed; Git retains prior document versions. If newer evidence is weaker or covers a different context, keep the established finding and explain the distinction. Avoid duplicating entire articles or test logs in reference files.
 
-## Maintenance
+Use short original or attributed examples. The repository uses the [Unlicense](LICENSE); check original source licenses and redistribution rights separately.
 
-Update links when a source revision changes. Keep historical results pinned to their tested or reviewed commit; a moving branch link can supplement a pin but must not replace it.
+## Maintenance and permissions
+
+[AGENTS.md](AGENTS.md) is the authoritative work order. General write access is not authorization to change it or source repositories. Obtain scoped approval for the relevant files and branch. Keep commits focused, verify the actual baseline and check the changed documents after writing.
